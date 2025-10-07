@@ -1,0 +1,151 @@
+/* Styles for Galaxy Letter page
+   - Fullscreen canvas starfield
+   - Center envelope with glow and realistic look
+   - Floating letter with elegant typography
+   - Particles and hearts animated by JS
+*/
+
+:root{
+  --bg-deep:#060016;
+  --bg-mid:#1b0836;
+  --accent-pink:#ffb6d6;
+  --accent-blue:#8fb6ff;
+  --paper:#fffaf7;
+  --paper-edge:#f2e9e6;
+}
+
+*{box-sizing:border-box}
+/* make the overall background darker for better contrast */
+html,body{height:100%;margin:0;background:radial-gradient(1400px 700px at 10% 20%, rgba(120,40,160,0.12), transparent), radial-gradient(1000px 500px at 88% 82%, rgba(200,80,150,0.05), transparent), linear-gradient(180deg,#020007, #0b0513);font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;overflow:hidden;color:rgba(255,255,255,0.94)}
+
+/* Canvas covers full screen */
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+
+/* subtle vignette */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, rgba(0,0,0,0) 30%, rgba(0,0,0,0.45) 100%);z-index:5}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, rgba(0,0,0,0) 28%, rgba(0,0,0,0.6) 100%);z-index:5}
+
+/* center envelope container */
+.center-envelope-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:20}
+
+/* breathing animation for life */
+.center-envelope-white.breathing{animation:envelopeBreath 3.6s ease-in-out infinite}
+@keyframes envelopeBreath{0%{transform:translateY(0) scale(1) rotateX(0)}45%{transform:translateY(-4px) scale(1.01) rotateX(0.5deg)}55%{transform:translateY(-4px) scale(1.01) rotateX(-0.5deg)}100%{transform:translateY(0) scale(1) rotateX(0)}}
+
+/* soft magical glow around envelope */
+.center-envelope-white .glow{position:absolute;left:-18%;right:-18%;top:-14%;bottom:-14%;border-radius:14px;pointer-events:none;mix-blend-mode:screen;filter:blur(18px);opacity:0.0;transition:opacity 1.6s ease-in-out}
+.center-envelope-white.glowing .glow{opacity:0.28;background:radial-gradient(circle at 50% 40%, rgba(255,200,230,0.9), rgba(200,180,255,0.55) 35%, rgba(140,110,190,0.08) 60%, rgba(0,0,0,0) 80%)}
+
+/* envelope button - looks realistic with soft gloss */
+.center-envelope-white{
+  width:380px;max-width:86vw;height:260px;max-height:56vh;border-radius:10px;border:1px solid rgba(0,0,0,0.08);background:linear-gradient(180deg,#fffaf6,#f6f2ef);box-shadow:0 48px 160px rgba(6,3,18,0.72), 0 16px 60px rgba(0,0,0,0.6);position:relative;display:block;padding:0;border:none;cursor:pointer;transition:transform 360ms cubic-bezier(.2,.9,.3,1),box-shadow 280ms,filter 320ms;outline:none;overflow:visible;transform-style:preserve-3d;perspective:900px}
+.center-envelope-white:focus{box-shadow:0 36px 110px rgba(255,190,220,0.08), 0 10px 30px rgba(0,0,0,0.46);transform:translateY(-6px) scale(1.01)}
+
+/* flap decorative */
+.center-envelope-white .flap{position:absolute;left:0;right:0;top:0;height:62%; /* triangular flap via clip-path */
+  clip-path: polygon(0 0, 100% 0, 50% 78%);
+  background:linear-gradient(180deg,#fffefc,#f2eeea);transform-origin:top center;box-shadow:inset 0 -8px 20px rgba(0,0,0,0.04);transition:transform 1800ms cubic-bezier(.22,.9,.25,1),box-shadow 520ms;backface-visibility:hidden}
+.center-envelope-white .edge{position:absolute;left:10px;right:10px;bottom:18px;height:18px;background:linear-gradient(180deg,#fff7f5,#efe8e4);border-radius:6px;opacity:0.95}
+
+/* Seal for realism */
+.center-envelope-white .seal{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:66px;height:66px;background:radial-gradient(circle at 38% 32%, #ff7db0 0%, #ff5b96 28%, #b73e66 62%, #6d2a44 100%);border-radius:50%;box-shadow:0 10px 36px rgba(183,60,115,0.26), inset 0 -8px 18px rgba(0,0,0,0.14);border:2px solid rgba(0,0,0,0.1);transform-style:preserve-3d}
+.center-envelope-white .seal::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));mix-blend-mode:overlay;box-shadow:0 4px 12px rgba(255,255,255,0.06) inset}
+.center-envelope-white .seal::before{content:'';position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) rotate(-6deg);width:46px;height:4px;background:linear-gradient(90deg, rgba(0,0,0,0.06), rgba(255,255,255,0.05));border-radius:4px;opacity:0.9}
+
+/* subtle paper grain using linear-gradients */
+.center-envelope-white::after{content:'';position:absolute;inset:0;border-radius:8px;pointer-events:none;mix-blend-mode:overlay;background-image:repeating-linear-gradient(0deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 3px), linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));opacity:0.32}
+
+/* the insert: visible top-of-paper that peeks out and lifts when the envelope opens */
+.center-envelope-white .insert{position:absolute;left:12%;right:12%;top:28%;height:28%;background:linear-gradient(180deg, rgba(255,255,250,0.98), rgba(250,245,240,0.98));border-radius:8px 8px 12px 12px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 18px 46px rgba(6,4,12,0.36);pointer-events:none;transform-origin:50% 100%;transition:transform 1400ms cubic-bezier(.22,.9,.25,1),box-shadow 900ms,opacity 900ms;z-index:6}
+.center-envelope-white .insert::after{content:'';position:absolute;left:6%;right:6%;top:6%;height:10%;background:linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.03));filter:blur(6px);opacity:0.18;border-radius:6px}
+
+/* when opening, slide the insert up and rotate slightly for realism */
+.center-envelope-white.opening .insert{transform:translateY(-56%) rotateX(6deg) scale(1.01);box-shadow:0 40px 88px rgba(6,4,12,0.42);opacity:1}
+.center-envelope-white.opened .insert{transform:translateY(-78%) rotateX(8deg) scale(1.02);box-shadow:0 54px 140px rgba(6,4,12,0.48)}
+
+/* subtle floating animation */
+.center-envelope-wrap{animation:floatEnvelope 6s ease-in-out infinite}
+@keyframes floatEnvelope{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+/* small sheen */
+.center-envelope-white::before{content:'';position:absolute;left:8%;top:6%;width:84%;height:32%;background:linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.12));transform:rotate(-10deg);filter:blur(6px);opacity:0.18;pointer-events:none}
+
+/* Magic button (replaces envelope) */
+.magic-button{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.06);cursor:pointer;
+  background:linear-gradient(180deg, rgba(255,255,255,0.94), rgba(248,248,250,0.92));
+  backdrop-filter: blur(10px) saturate(1.06);
+  box-shadow:0 6px 16px rgba(8,6,24,0.20), inset 0 0.6px 0 rgba(255,255,255,0.45);
+  position:relative;display:flex;align-items:center;justify-content:center;font-size:12px;color:#ffffff;
+  transition:transform 360ms cubic-bezier(.2,.9,.25,1), box-shadow 360ms ease, filter 360ms ease, opacity 360ms ease;
+  padding:0;line-height:0;overflow:visible;outline:none;border-radius:999px;
+}
+.magic-button.breathing{animation:envelopeBreath 4.4s ease-in-out infinite}
+.magic-button:active{transform:scale(0.98)}
+.magic-button .btn-glow{position:absolute;inset:-14%;border-radius:50%;filter:blur(10px);opacity:0;mix-blend-mode:screen;transition:opacity 520ms ease, transform 520ms ease}
+.magic-button.glowing .btn-glow{opacity:0.20;background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.88), rgba(255,255,255,0.86) 28%, rgba(200,180,255,0.05) 52%);transform:scale(1.01)}
+.magic-button .btn-core{position:relative;z-index:3;transform:translateY(0);display:flex;align-items:center;justify-content:center}
+.magic-button svg{width:16px;height:16px;display:block}
+.magic-button svg path{filter:drop-shadow(0 2px 6px rgba(255,255,255,0.10));transition:filter 360ms ease, transform 360ms ease}
+.magic-button.glowing svg path{filter:drop-shadow(0 5px 12px rgba(255,255,255,0.16));transform:scale(1.04)}
+
+/* pressed state visual */
+.magic-button.pressed{transform:scale(0.96);box-shadow:0 4px 10px rgba(0,0,0,0.10)}
+.magic-button:hover{transform:translateY(-4px) scale(1.03)}
+.magic-button:focus{box-shadow:0 6px 18px rgba(80,60,120,0.12), 0 0 0 4px rgba(160,140,200,0.06)}
+
+/* hidden state: fade out and slide away so only canvas animations remain */
+.magic-button.hidden{
+  opacity:0;transform:translateY(-36px) scale(0.78);pointer-events:none;filter:blur(0.4px);
+  transition:opacity 520ms cubic-bezier(.2,.9,.2,1), transform 720ms cubic-bezier(.22,.9,.25,1), filter 520ms ease;
+}
+
+/* hinge shadow under flap for depth */
+.center-envelope-white .flap::after{content:'';position:absolute;left:44%;top:74%;width:12%;height:10%;background:linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.0));transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+
+/* glow when hover */
+.center-envelope-white:hover{transform:translateY(-8px);box-shadow:0 44px 140px rgba(33,8,60,0.6), 0 16px 44px rgba(0,0,0,0.4)}
+.center-envelope-white:hover .flap{transform:translateY(-6px) rotateX(6deg)}
+
+/* opening animation: flip the flap outward */
+.center-envelope-white.opening .flap{transform:translateY(-8px) rotateX(170deg) translateZ(18px);box-shadow:inset 0 -18px 32px rgba(0,0,0,0.08)}
+
+/* additional smoother open state (fully opened) */
+.center-envelope-white.opened .flap{transform:translateY(-14px) rotateX(175deg) translateZ(22px)}
+
+/* small perspective tilt when envelope is hovered */
+.center-envelope-white:hover{transform:translateY(-8px) rotateX(2deg) rotateY(1deg);box-shadow:0 54px 180px rgba(33,8,60,0.68), 0 20px 64px rgba(0,0,0,0.48)}
+
+/* Floating letter */
+.letter-float{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:30;pointer-events:none;opacity:0;transform:translateY(6vh) scale(0.98);transition:opacity 420ms cubic-bezier(.2,.9,.2,1),transform 460ms cubic-bezier(.2,.9,.2,1)}
+.letter-float.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.letter-paper{width:520px;max-width:92vw;background:linear-gradient(180deg,#fff7f3,#fff2ef);border-radius:14px;padding:26px 34px;box-shadow:0 48px 160px rgba(6,4,12,0.66);border:1px solid rgba(0,0,0,0.06);position:relative;overflow:hidden;transform-origin:center}
+.letter-paper::before{content:'';position:absolute;inset:0;border-radius:12px;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='1' stitchTiles='stitch' /><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.02' fill='white'/></svg>");opacity:0.24}
+.letter-paper::after{content:'';position:absolute;left:12px;right:12px;top:12px;height:1px;background:linear-gradient(90deg, rgba(0,0,0,0.04), rgba(255,255,255,0.02));opacity:0.85}
+.letter-paper::after{content:'';position:absolute;left:18px;right:18px;top:18px;height:1px;background:linear-gradient(90deg, rgba(0,0,0,0.04), rgba(255,255,255,0.02));opacity:0.8}
+.letter-close{position:absolute;right:10px;top:8px;background:transparent;border:0;color:#6b4450;font-size:20px;cursor:pointer}
+
+.letter-content{font-family:'Dancing Script', 'Poppins', cursive; font-size:20px;line-height:1.45;color:#3b2130;text-align:left;letter-spacing:0.2px}
+.letter-content p{margin:0 0 10px}
+
+/* small helper for glowing text when hovering the letter */
+.letter-paper:hover .letter-content{filter:drop-shadow(0 6px 18px rgba(255,180,200,0.06));}
+
+/* particles around envelope - container */
+.envelope-particles{position:absolute;inset:0;pointer-events:none;z-index:15}
+
+/* small heart particle style used by JS */
+.particle-heart{position:absolute;width:14px;height:14px;border-radius:50%;background:linear-gradient(180deg,#ffb6d6,#ff87c8);box-shadow:0 6px 18px rgba(255,120,190,0.18);opacity:0;transform:translate(-50%,-50%) scale(0.6);pointer-events:none}
+
+/* tiny sparkle */
+.particle-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.95);filter:blur(0.6px);opacity:0;transform:translate(-50%,-50%) scale(0.6)}
+
+/* small glow for envelope */
+.center-envelope-white .halo{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:16px;box-shadow:0 0 40px rgba(255,170,200,0.06);pointer-events:none}
+
+/* responsive tweaks */
+@media (max-width:640px){
+  .center-envelope-white{width:86vw;height:54vw;border-radius:12px}
+  .letter-paper{width:86vw;padding:20px}
+  .letter-content{font-size:18px}
+}

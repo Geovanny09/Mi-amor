@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Para ti, mi amor 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Canvas para el fondo de estrellas -->
+    <canvas id="stars" aria-hidden="true"></canvas>
+
+    <!-- Centro: botón mágico que agrupa las estrellas al presionar -->
+    <div class="center-envelope-wrap">
+      <button id="magicButton" class="magic-button breathing" aria-label="Presiona y mantén" title="Mantén presionado para juntar las estrellas">
+        <div class="btn-glow" aria-hidden="true"></div>
+        <div class="btn-core" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 21s-7.5-4.736-9.2-7.02C-0.6 9.96 3.2 4.5 7.5 6.3 9.1 7.04 10 8.6 12 10.5c2-1.9 2.9-3.46 4.5-4.2 4.3-1.8 8.1 3.66 4.7 7.68C19.5 16.264 12 21 12 21z" fill="#ffffff" />
+            </svg>
+        </div>
+      </button>
+    </div>
+
+    <!-- Floating letter that appears when the envelope opens -->
+    <div class="letter-float" id="letter" aria-hidden="true">
+      <div class="letter-paper">
+        <button class="letter-close" id="closeLetter" aria-label="Cerrar carta">✕</button>
+        <div class="letter-content" id="letterContent" aria-live="polite">
+          <div id="messageBox" style="background:rgba(255,250,247,0.86);padding:18px;border-radius:10px;box-shadow:0 8px 32px rgba(8,4,12,0.12);">
+            <span id="typewriter"></span><span class="typewriter-caret"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <script src="script.js"></script>
+  </body>
+</html>
