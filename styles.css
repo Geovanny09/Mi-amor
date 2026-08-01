@@ -16,7 +16,9 @@
 
 *{box-sizing:border-box}
 /* make the overall background darker for better contrast */
-html,body{height:100%;margin:0;background:radial-gradient(1400px 700px at 10% 20%, rgba(120,40,160,0.12), transparent), radial-gradient(1000px 500px at 88% 82%, rgba(200,80,150,0.05), transparent), linear-gradient(180deg,#020007, #0b0513);font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;overflow:hidden;color:rgba(255,255,255,0.94)}
+html,body{height:100%;margin:0;background:radial-gradient(1400px 700px at 10% 20%, rgba(120,40,160,0.10), transparent), radial-gradient(1000px 500px at 88% 82%, rgba(200,80,150,0.06), transparent), linear-gradient(180deg,#07000f, #0e0520);font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;overflow:hidden;color:rgba(255,255,255,0.94)}
+
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 18% 16%, rgba(171,117,255,0.12), transparent 24%), radial-gradient(circle at 82% 28%, rgba(143,190,255,0.12), transparent 22%), radial-gradient(circle at 62% 72%, rgba(255,155,215,0.10), transparent 26%), radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06), transparent 30%);mix-blend-mode:screen;opacity:0.92;z-index:4}
 
 /* Canvas covers full screen */
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
@@ -72,27 +74,42 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 
 /* Magic button (replaces envelope) */
 .magic-button{
-  width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.06);cursor:pointer;
-  background:linear-gradient(180deg, rgba(255,255,255,0.94), rgba(248,248,250,0.92));
-  backdrop-filter: blur(10px) saturate(1.06);
-  box-shadow:0 6px 16px rgba(8,6,24,0.20), inset 0 0.6px 0 rgba(255,255,255,0.45);
-  position:relative;display:flex;align-items:center;justify-content:center;font-size:12px;color:#ffffff;
-  transition:transform 360ms cubic-bezier(.2,.9,.25,1), box-shadow 360ms ease, filter 360ms ease, opacity 360ms ease;
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,0.26);cursor:pointer;
+  background:rgba(255,255,255,0.10);
+  backdrop-filter: blur(24px) saturate(1.25);
+  box-shadow:0 20px 40px rgba(120,84,190,0.18), inset 0 1px 1px rgba(255,255,255,0.55);
+  position:relative;display:flex;align-items:center;justify-content:center;font-size:14px;color:#ffffff;
+  transition:transform 260ms cubic-bezier(.22,.88,.3,1), box-shadow 260ms ease, filter 260ms ease, opacity 260ms ease, background 260ms ease;
   padding:0;line-height:0;overflow:visible;outline:none;border-radius:999px;
 }
-.magic-button.breathing{animation:envelopeBreath 4.4s ease-in-out infinite}
-.magic-button:active{transform:scale(0.98)}
-.magic-button .btn-glow{position:absolute;inset:-14%;border-radius:50%;filter:blur(10px);opacity:0;mix-blend-mode:screen;transition:opacity 520ms ease, transform 520ms ease}
-.magic-button.glowing .btn-glow{opacity:0.20;background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.88), rgba(255,255,255,0.86) 28%, rgba(200,180,255,0.05) 52%);transform:scale(1.01)}
+.magic-button.breathing{animation:envelopeBreath 3.8s ease-in-out infinite}
+.magic-button:active{transform:scale(0.96)}
+.magic-button .btn-glow{position:absolute;inset:-20%;border-radius:50%;filter:blur(12px);opacity:0;mix-blend-mode:screen;transition:opacity 360ms ease, transform 360ms ease}
+.magic-button.glowing .btn-glow{opacity:0.32;background:radial-gradient(circle at 50% 50%, rgba(255,255,255,0.92), rgba(255,224,255,0.82) 30%, rgba(190,190,255,0.16) 58%, rgba(130,95,220,0.02) 100%);transform:scale(1.16)}
 .magic-button .btn-core{position:relative;z-index:3;transform:translateY(0);display:flex;align-items:center;justify-content:center}
-.magic-button svg{width:16px;height:16px;display:block}
-.magic-button svg path{filter:drop-shadow(0 2px 6px rgba(255,255,255,0.10));transition:filter 360ms ease, transform 360ms ease}
-.magic-button.glowing svg path{filter:drop-shadow(0 5px 12px rgba(255,255,255,0.16));transform:scale(1.04)}
+.magic-button svg{width:18px;height:18px;display:block}
+.magic-button svg path{filter:drop-shadow(0 2px 8px rgba(255,255,255,0.18));transition:filter 360ms ease, transform 360ms ease}
+.magic-button.glowing svg path{filter:drop-shadow(0 7px 18px rgba(255,255,255,0.22));transform:scale(1.08)}
+.magic-button.pressed .btn-glow{transform:scale(1.28);opacity:0.42;}
+.magic-button.pressed{transform:scale(0.92);box-shadow:0 8px 24px rgba(196,116,248,0.28), inset 0 0 24px rgba(255,255,255,0.18)}
+.magic-button:hover{transform:translateY(-4px) scale(1.05)}
+.magic-button:focus{box-shadow:0 0 0 5px rgba(203,169,255,0.16), 0 10px 24px rgba(80,60,120,0.16)}
 
-/* pressed state visual */
-.magic-button.pressed{transform:scale(0.96);box-shadow:0 4px 10px rgba(0,0,0,0.10)}
-.magic-button:hover{transform:translateY(-4px) scale(1.03)}
-.magic-button:focus{box-shadow:0 6px 18px rgba(80,60,120,0.12), 0 0 0 4px rgba(160,140,200,0.06)}
+.spark-ring{
+  position:absolute;left:0;top:0;width:90px;height:90px;
+  border-radius:50%;border:2px solid rgba(255,255,255,0.35);
+  box-shadow:0 0 32px rgba(255,200,255,0.55), inset 0 0 22px rgba(255,255,255,0.35);
+  pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(0.2);
+}
+
+.particle-spark{
+  position:absolute;width:4px;height:1.5px;border-radius:999px;
+  background:linear-gradient(90deg, rgba(255,255,255,0.82), rgba(255,244,245,0.65), rgba(255,255,255,0.10));
+  filter:blur(0.7px);
+  box-shadow:0 0 6px rgba(255,225,255,0.14);
+  opacity:0;transform:translate(-50%,-50%) scale(0.56);
+  pointer-events:none;
+}
 
 /* hidden state: fade out and slide away so only canvas animations remain */
 .magic-button.hidden{
@@ -117,35 +134,73 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rad
 .center-envelope-white:hover{transform:translateY(-8px) rotateX(2deg) rotateY(1deg);box-shadow:0 54px 180px rgba(33,8,60,0.68), 0 20px 64px rgba(0,0,0,0.48)}
 
 /* Floating letter */
-.letter-float{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:30;pointer-events:none;opacity:0;transform:translateY(6vh) scale(0.98);transition:opacity 420ms cubic-bezier(.2,.9,.2,1),transform 460ms cubic-bezier(.2,.9,.2,1)}
+.letter-float{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:30;pointer-events:none;opacity:0;transform:translateY(6vh) scale(0.96);transition:opacity 540ms ease,transform 540ms ease,filter 540ms ease}
 .letter-float.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-.letter-paper{width:520px;max-width:92vw;background:linear-gradient(180deg,#fff7f3,#fff2ef);border-radius:14px;padding:26px 34px;box-shadow:0 48px 160px rgba(6,4,12,0.66);border:1px solid rgba(0,0,0,0.06);position:relative;overflow:hidden;transform-origin:center}
-.letter-paper::before{content:'';position:absolute;inset:0;border-radius:12px;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='1' stitchTiles='stitch' /><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.02' fill='white'/></svg>");opacity:0.24}
-.letter-paper::after{content:'';position:absolute;left:12px;right:12px;top:12px;height:1px;background:linear-gradient(90deg, rgba(0,0,0,0.04), rgba(255,255,255,0.02));opacity:0.85}
-.letter-paper::after{content:'';position:absolute;left:18px;right:18px;top:18px;height:1px;background:linear-gradient(90deg, rgba(0,0,0,0.04), rgba(255,255,255,0.02));opacity:0.8}
-.letter-close{position:absolute;right:10px;top:8px;background:transparent;border:0;color:#6b4450;font-size:20px;cursor:pointer}
+.letter-paper{position:relative;z-index:1;width:520px;max-width:92vw;background:rgba(12,10,24,0.08);backdrop-filter:blur(40px);border-radius:22px;padding:34px 40px;box-shadow:0 48px 140px rgba(7,3,35,0.22), inset 0 1px 0 rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);overflow:hidden;transform-origin:center;color:#f5efff}
+.letter-paper::before{content:'';position:absolute;inset:0;border-radius:22px;pointer-events:none;background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 40%),
+    radial-gradient(circle at 22% 18%, rgba(255,255,255,0.08) 0.7px, transparent 1.6px),
+    radial-gradient(circle at 78% 16%, rgba(255,255,255,0.06) 0.6px, transparent 1.5px),
+    radial-gradient(circle at 38% 72%, rgba(255,255,255,0.05) 0.6px, transparent 1.4px);
+    mix-blend-mode:screen;opacity:0.75;}
+.letter-paper::after{content:'';position:absolute;left:16px;right:16px;top:16px;height:2px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.28), rgba(255,255,255,0));opacity:0.6}
+.letter-close{position:absolute;right:12px;top:10px;background:rgba(255,255,255,0.14);border:0;color:#5b3b60;font-size:22px;width:36px;height:36px;line-height:36px;border-radius:50%;cursor:pointer;transition:background 220ms ease, transform 220ms ease}
+.letter-close:hover{background:rgba(255,255,255,0.24);transform:scale(1.05)}
 
-.letter-content{font-family:'Dancing Script', 'Poppins', cursive; font-size:20px;line-height:1.45;color:#3b2130;text-align:left;letter-spacing:0.2px}
-.letter-content p{margin:0 0 10px}
+.letter-content{font-family:'Playfair Display', 'Dancing Script', 'Poppins', cursive; font-size:20px;line-height:1.92;color:rgba(245,239,255,0.96);text-align:left;letter-spacing:0.02em;position:relative;}
+.letter-content p{margin:0 0 16px;}
+.letter-content strong{color:#f3e3ff;}
+
+.typewriter-caret{display:inline-block;width:2px;height:1.2em;margin-left:3px;background:linear-gradient(180deg, rgba(240,220,255,0.98), rgba(218,190,255,0.85));animation:blinkCaret 1.4s steps(1) infinite;vertical-align:middle;opacity:0.88;}
+@keyframes blinkCaret{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes fadeInText{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:translateY(0)}}
 
 /* small helper for glowing text when hovering the letter */
-.letter-paper:hover .letter-content{filter:drop-shadow(0 6px 18px rgba(255,180,200,0.06));}
+.letter-paper:hover .letter-content{filter:drop-shadow(0 10px 30px rgba(96,41,129,0.08));}
+
+.message-box{position:relative;background:rgba(10,8,24,0.05);border-radius:32px;padding:30px 34px;box-shadow:0 32px 110px rgba(9,4,40,0.10), inset 0 0 0 1px rgba(255,255,255,0.06);margin-top:16px;border:1px solid rgba(255,255,255,0.14);background-clip:padding-box;backdrop-filter:blur(38px) saturate(1.1);max-height:min(62vh,520px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.24) transparent;}
+.message-box::before{content:'';position:absolute;inset:0;border-radius:32px;pointer-events:none;background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.00) 38%),
+    radial-gradient(circle at 20% 18%, rgba(255,255,255,0.06) 0.5px, transparent 1.5px),
+    radial-gradient(circle at 82% 16%, rgba(255,255,255,0.05) 0.5px, transparent 1.4px);
+    mix-blend-mode:screen;opacity:0.72;}
+.message-box::after{content:'';position:absolute;left:18px;right:18px;top:16px;height:4px;border-radius:999px;background:linear-gradient(90deg, rgba(245,110,145,0.84), rgba(245,110,145,0.22) 36%, rgba(103,170,255,0.64) 64%, rgba(103,170,255,0.12));pointer-events:none;}
+.message-box span, .message-box p{font-family:'Poppins',system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;display:block;color:rgba(248,244,255,0.97);font-size:18px;line-height:2.08;letter-spacing:0.02em;text-align:justify;text-shadow:0 2px 16px rgba(0,0,0,0.18);opacity:0;animation:fadeInText 0.54s ease forwards;}
+.message-box p{margin:0 0 16px;color:rgba(245,241,255,0.92);}
+.message-box strong{color:#f8eaff;}
+.message-box::-webkit-scrollbar{width:8px;}
+.message-box::-webkit-scrollbar-track{background:rgba(255,255,255,0.04);border-radius:999px;}
+.message-box::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.18);border-radius:999px;}
+.message-box::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.26);}
+
 
 /* particles around envelope - container */
 .envelope-particles{position:absolute;inset:0;pointer-events:none;z-index:15}
 
 /* small heart particle style used by JS */
-.particle-heart{position:absolute;width:14px;height:14px;border-radius:50%;background:linear-gradient(180deg,#ffb6d6,#ff87c8);box-shadow:0 6px 18px rgba(255,120,190,0.18);opacity:0;transform:translate(-50%,-50%) scale(0.6);pointer-events:none}
+.particle-heart{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 40%, rgba(255,255,255,0.96), rgba(212,170,255,0.9) 30%, rgba(153,115,224,0.26) 68%, rgba(101,58,175,0.08) 100%);box-shadow:0 0 20px rgba(163,122,251,0.28), inset 0 0 10px rgba(255,255,255,0.4);opacity:0;transform:translate(-50%,-50%) scale(0.72);pointer-events:none}
 
 /* tiny sparkle */
-.particle-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.95);filter:blur(0.6px);opacity:0;transform:translate(-50%,-50%) scale(0.6)}
+.particle-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:linear-gradient(180deg, rgba(255,255,255,1), rgba(255,245,255,0.88));filter:blur(1px);opacity:0;transform:translate(-50%,-50%) scale(0.72);pointer-events:none}
+.particle-rainbow{position:absolute;width:6px;height:6px;border-radius:50%;background:conic-gradient(#f7a4d8, #f5d776, #7cf2d4, #8dbbff, #f7a4d8);filter:blur(1.1px);opacity:0;transform:translate(-50%,-50%) scale(0.68);pointer-events:none;box-shadow:0 0 9px rgba(255,255,255,0.20);}
+
+/* finer, more delicate particles when the heart completes formation */
+body.heart-fine .particle-heart{width:8px;height:8px;box-shadow:0 0 8px rgba(163,122,251,0.14), inset 0 0 4px rgba(255,255,255,0.28);transform:translate(-50%,-50%) scale(0.9)}
+body.heart-fine .particle-dot{width:5px;height:5px;filter:blur(0.6px);}
+body.heart-fine .particle-rainbow{width:4px;height:4px;filter:blur(0.7px);box-shadow:0 0 5px rgba(255,255,255,0.12);}
+body.heart-fine .particle-spark{width:3.5px;height:1px;filter:blur(0.5px);box-shadow:0 0 4px rgba(255,225,255,0.08);}
+
 
 /* small glow for envelope */
-.center-envelope-white .halo{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:16px;box-shadow:0 0 40px rgba(255,170,200,0.06);pointer-events:none}
+.center-envelope-white .halo{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:16px;box-shadow:0 0 50px rgba(165,140,255,0.09);pointer-events:none}
 
 /* responsive tweaks */
 @media (max-width:640px){
   .center-envelope-white{width:86vw;height:54vw;border-radius:12px}
   .letter-paper{width:86vw;padding:20px}
   .letter-content{font-size:18px}
+  .magic-button{width:42px;height:42px}
+  .spark-ring{width:76px;height:76px}
+  .particle-spark{width:10px;height:3px}
 }
+
