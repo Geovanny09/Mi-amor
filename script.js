@@ -629,20 +629,33 @@
 
 
   // Typewriter message
-  const MESSAGE = `Mi amor, no puedo creer que ya haya pasado un año desde que empezamos todo esto.
-Ha sido un año lleno de momentos, risas, abrazos, y sobre todo recuerdos que me han quedado para toda la vida.
+  const MESSAGE = `Mi niña hermosa, sé que relativa y legalmente hablando no eres mi novia, pero al menos ya mi mente se lo cree y mi corazoncito se alegra de recordarlo. 
+  
+  Soy muy afortunado por eso y muchas cosas más gracias a ti.
 
-Tú me cambiaste la vida, de verdad. Me hiciste sentir lo que es amar, lo que es tener a alguien que te hace querer ser mejor cada día.
+Tú me cambiaste la vida, de verdad. Me hiciste sentir algo que no había sentido antes, me mostraste lo que es tener a alguien que te hace querer ser mejor cada día.
+
 Gracias por quedarte, por entenderme, por quererme como soy. 
+
 Muchas veces me pongo a pensar en todo lo que hemos vivido, y me doy cuenta que no hay más nada bonito que haberlo vivido contigo.
-Todavía recuerdo la primera vez que te vi llegando a la casa, yo todo nervioso y tu toda linda. Cuando estabamos caminando juntos, hablando de todas las cosas, esa sensación que tuve de que el mundo se hacía pequeño, y solo existíamos tú y yo. Simplemente no tengo las palabras para explicarlo.
 
-Ese día supe que algo en mí había cambiado, que quería seguir caminando contigo, no solo por las calles, sino por la vida entera.
-Yyy pues un año después, me doy cuenta de que no me equivoqué. 
+Todas las risas, las locuras, los dramas y inventos que hemos hecho, hacen parte de los recuerdos más bonitos que tengo en mi memoria. 
 
-Gracias por ser tú, por tu sonrisa que me desarma, por la forma en la que con tu sola presencia haces todo más bonito.
-Este primer año contigo significa demasiado para mí, y espero la vida nos deje seguir sumando muchos más.
-Te amo, mi amor, más de lo que te imaginas. ❤️`;
+Cada momento contigo tiene algo especial, incluso los más simples, porque eres tú quien les da ese valor.
+
+No sé cómo lo haces, pero hasta los días más difíciles se vuelven más fáciles cuando estoy contigo. 
+
+Tu forma de ser, de reír, de molestarme y de hacerme sentir querido es algo que nunca quiero dejar de tener en mi vida.
+
+Quiero que sepas que admiro muchísimo la persona que eres. Eres fuerte, inteligente, hermosa y tienes un corazón increíble. 
+
+Cada día encuentro una razón nueva para quererte un poquito más, y eso me hace sentir muy feliz.
+
+No sé qué nos depare el futuro, pero sí sé que, mientras pueda, quiero seguir creando recuerdos contigo, seguir acompañándote en tus buenos y malos momentos, celebrar tus logros, apoyarte cuando lo necesites y hacerte sonreír siempre que pueda.
+
+Gracias por llegar a mi vida y por convertirte en una parte tan importante de ella. Ojalá nunca dudes de lo mucho que significas para mí, porque, aunque a veces me cueste expresarlo, te quiero con todo mi corazón. Y si algún día llegamos a ser algo mucho más que lo que somos ahora, así sea algo tan lindo como ser esposos, solo será ponerle nombre a algo que mi corazón ya decidió hace mucho tiempo.
+
+Te amo, mi amor, más de lo que te imaginas. Mucho mucho muuucho. ❤️`;
 
   async function runTypewriter(){
     const el = document.getElementById('typewriter');
